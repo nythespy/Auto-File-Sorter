@@ -42,8 +42,13 @@ for file in "$target"/*; do
   if [ "$dry_run" = true ]; then
     echo "Would move: $name -> $category/$month/"
   else
+# checks for duplicate names
     mkdir -p "$dest"
-    mv -n "$file" "$dest/"
-    echo "Moved: $name -> $category/$month/"
-  fi
+    if [ -e "$dest/$name" ]; then
+    echo "Skipped: $name already exists in $category/$month/"
+    else
+     mv "$file" "$dest/"
+     echo "Moved: $name -> $category/$month/"
+     fi
+   fi
 done
