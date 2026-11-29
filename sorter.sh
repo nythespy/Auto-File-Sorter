@@ -8,9 +8,8 @@ if [ ! -d "$target" ]; then
   exit 1
 fi
 
-# 2: this turns an extension into a category name
 get_category() {
-  case "$1" in 
+  case "$1" in
     jpg|jpeg|png|gif|webp|heic|svg) echo "Images" ;;
     pdf|doc|docx|txt|md|ppt|pptx|xls|xlsx|csv) echo "Documents" ;;
     mp4|mov|avi|mkv) echo "Videos" ;;
@@ -25,14 +24,14 @@ get_category() {
 for file in "$target"/*; do
   [ -f "$file" ] || continue
 
-# 2: everything here to "done" replaces the old echo line
-name=$(basename "$file")
-ext="${name##*.}"
-if [ "$ext" = "$name" ]; then
-ext=""
-fi
-ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+  name=$(basename "$file")
+  ext="${name##*.}"
+  if [ "$ext" = "$name" ]; then
+    ext=""
+  fi
+  ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
 
-category=$(get_category "$ext")
-echo "$name -> $category"
+  category=$(get_category "$ext")
+  month=$(stat -f %Sm -t %Y-%m "$file")
+  echo "Would move: $name -> $category/$month/"
 done
