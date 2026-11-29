@@ -36,7 +36,7 @@ for file in "$target"/*; do
   ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
 
   category=$(get_category "$ext")
-  month=$(stat -f %Sm -t %Y-%m "$file")
+  month=$(  month=$(date -r "$file" +%Y-%m 2>/dev/null || stat -f %Sm -t %Y-%m "$file")stat -f %Sm -t %Y-%m "$file")
   dest="$target/$category/$month"
 
   if [ "$dry_run" = true ]; then
