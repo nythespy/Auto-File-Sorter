@@ -1,7 +1,11 @@
 #!/bin/bash
 
-# Usage: ./sorter.sh [folder]
+# Usage: ./sorter.sh [folder] [--dry-run]
 target="${1:-$HOME/Downloads}"
+dry_run=false
+if [ "$2" = "--dry-run" ]; then
+  dry_run=true
+fi
 
 if [ ! -d "$target" ]; then
   echo "Error: '$target' is not a folder."
@@ -33,5 +37,13 @@ for file in "$target"/*; do
 
   category=$(get_category "$ext")
   month=$(stat -f %Sm -t %Y-%m "$file")
-  echo "Would move: $name -> $category/$month/"
+  dest="$target/$category/$month"
+
+  if [ "$dry_run" = true ]; then
+    echo "Would move: $name -> $category/$month/"
+  else
+    mkdir -p "$dest"
+    mv -n "$file" "$dest/"
+    echo "Moved: $name -> $category/$month/"
+  fi
 done
