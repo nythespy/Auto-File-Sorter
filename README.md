@@ -57,7 +57,7 @@ My downloads folder is always cluttered with documents, images, and files that a
    ls -R ~/Desktop/test
    ```
 
-**Usage:** `./sorter.sh [folder] [--dry-run]`. With no folder, it sorts `~/Downloads`. There is no undo, so use `--dry-run` first.
+**Usage:** `./sorter.sh [folder] [--dry-run]`. With no folder, it sorts `~/Downloads`. THERE IS NO UNDO, so use `--dry-run` first.
 
 ### Example
 
